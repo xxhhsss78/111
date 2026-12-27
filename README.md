@@ -101,3 +101,9 @@ Android APK **不保存模型 API Key**，只向你自己部署的 HTTPS `/chat`
 ### GitHub Actions 构建
 
 把解压后的项目目录内容（包括 `.github/workflows` 隐藏目录）上传到仓库根目录。推送到 `main` 或在 Actions 中手动运行 `Build DragonFocus APK`。构建产物为 `app-debug.apk`。当前执行环境没有 Android SDK/Gradle，尚未在这里实际编译或真机验证；请以 GitHub Actions 构建结果为准。
+
+## 2.2 companion growth update
+- Added a companion-growth dashboard to the main screen.
+- Added locally persisted bond XP, levels/titles, daily focus-reward claims, streak days, and lifetime claim count.
+- Reward is intentionally user-claimed after completing a focus session; this build does not claim to automatically verify focus quality.
+- Existing accessibility interception service and focus scheduling code are retained unchanged.
