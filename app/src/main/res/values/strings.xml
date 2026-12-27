@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">龙娘专注屋</string>
+    <string name="accessibility_description">检测当前前台应用，仅用于执行你设置的专注拦截；不读取屏幕文字。</string>
+</resources>
