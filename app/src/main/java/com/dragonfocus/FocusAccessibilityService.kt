@@ -23,9 +23,10 @@ class FocusAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val pkg = event?.packageName?.toString() ?: return
+        // The accessibility overlay can generate events attributed to this app.
+        // Do not remove the blocker in response to its own overlay event.
         if (pkg == packageName) {
-            removeBlocker()
-            lastPackage = pkg
+            if (blocker == null) lastPackage = pkg
             return
         }
         if (pkg == lastPackage && blocker != null) return
