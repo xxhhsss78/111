@@ -49,7 +49,7 @@ class ChatActivity : Activity() {
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         val composer = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         input = EditText(this).apply {
-            hint = "和龙娘说点什么……"; textSize = 16f; singleLine = false; maxLines = 3
+            hint = "和龙娘说点什么……"; textSize = 16f; isSingleLine = false; maxLines = 3
             imeOptions = EditorInfo.IME_ACTION_SEND
             setOnEditorActionListener { _, action, _ -> if (action == EditorInfo.IME_ACTION_SEND) { sendMessage(); true } else false }
         }
