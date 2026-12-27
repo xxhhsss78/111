@@ -58,3 +58,46 @@
 - APK 是 debug 签名版本，适合个人测试，不是 Play 商店发布包。
 - 这是云端构建流程，不代表 APK 已在 iQOO Neo10 / OriginOS 7 / Android 17 真机验证。
 - 本仓库不要上传密码、密钥、个人文件或任何敏感资料。
+
+---
+
+## 2.2 AI 龙娘文字陪伴（新增）
+
+本版本新增「和龙娘聊天」入口、聊天界面、最近 60 条本地聊天记录，以及 HTTPS 中转接口设置。当前只实现文字聊天；语音功能留待后续版本。
+
+### 安全架构
+
+Android APK **不保存模型 API Key**，只向你自己部署的 HTTPS `/chat` 服务发送消息。项目中的 `server/worker.js` 是 Cloudflare Workers 示例中转服务。请先在 Cloudflare Workers 部署它，并在 Worker 设置中配置：
+
+- `API_KEY`：模型服务商签发的 API Key（作为 Secret 保存，不要写进代码）
+- `API_BASE_URL`：兼容 OpenAI Chat Completions 的服务基础地址，例如 DeepSeek `https://api.deepseek.com`；OpenAI 兼容端点通常使用 `https://api.openai.com/v1`
+- `MODEL`：模型名，例如 DeepSeek 当前文档列出的 `deepseek-flash`（请以服务商控制台和最新文档为准）
+
+部署后，在 App「和龙娘聊天」→「接口设置」中填写 Worker 的 HTTPS 地址并以 `/chat` 结尾。App 请求格式：
+
+```json
+{
+  "messages": [
+    {"role": "user", "content": "你好呀"}
+  ],
+  "persona": "龙娘角色设定文本"
+}
+```
+
+服务端返回：
+
+```json
+{"reply":"主人，今天想聊些什么呢？"}
+```
+
+### 重要说明
+
+- 本 ZIP 仅包含 Android 项目源码和 Worker 示例代码，不是已编译 APK，也不代表 API 已经部署或连通。
+- Worker 示例使用 OpenAI 兼容的 `/chat/completions` 路径；接入不同厂商前需核对其兼容性、模型名、计费与可用地区。
+- API 调用通常会产生费用；请在服务商后台设置预算/用量提醒，并勿公开 Worker 地址之外的凭据。
+- 当前聊天记录保存在本机应用私有偏好设置中；卸载应用可能清除记录。不要把高度敏感的个人信息发送给第三方模型服务。
+- 语音聊天、流式输出、云端账户同步和完善的内容安全/滥用防护尚未实现。
+
+### GitHub Actions 构建
+
+把解压后的项目目录内容（包括 `.github/workflows` 隐藏目录）上传到仓库根目录。推送到 `main` 或在 Actions 中手动运行 `Build DragonFocus APK`。构建产物为 `app-debug.apk`。当前执行环境没有 Android SDK/Gradle，尚未在这里实际编译或真机验证；请以 GitHub Actions 构建结果为准。

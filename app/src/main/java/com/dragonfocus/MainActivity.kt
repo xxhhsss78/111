@@ -67,6 +67,9 @@ class MainActivity : Activity() {
         content.addView(button("选择需要拦截的应用") { chooseApps() })
         selectedText = text("", 14f)
         content.addView(selectedText)
+        content.addView(button("🐉 和龙娘聊天（AI 陪伴）") {
+            startActivity(Intent(this, ChatActivity::class.java))
+        })
 
         content.addView(button("保存并开启专注计划") {
             scheduleOn = true
